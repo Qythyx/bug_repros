@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    BUG REPRODUCTION (iOS): Shell flyout text does not follow a live Dynamic Type change.
+
+    dotnet/maui#34307 (fixed by PR #34445) made page text rescale when the system text size changes
+    while the app is running. Text inside the Shell flyout (header, items, footer) keeps its old size.
+
+    To reproduce:
+    1. Launch on an iOS simulator at the default text size.
+    2. While the app is running, enlarge the text size:
+       xcrun simctl ui booted content_size accessibility-large
+    3. The page label (blue) rescales. Open the flyout: the header, the item titles and the footer
+       (red) keep their launch-time size. Relaunching the app shows them at the new size.
+-->
+<Shell
+  x:Class="FlyoutDynamicTypeRepro.AppShell"
+  xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+  xmlns:local="clr-namespace:FlyoutDynamicTypeRepro"
+  Title="FlyoutDynamicTypeRepro"
+  FlyoutBehavior="Flyout"
+>
+  <Shell.FlyoutHeader>
+    <Label
+      Text="Flyout header"
+      FontSize="18"
+      TextColor="White"
+      BackgroundColor="Red"
+      Padding="20"
+    />
+  </Shell.FlyoutHeader>
+
+  <Shell.FlyoutFooter>
+    <Label
+      Text="Flyout footer"
+      FontSize="18"
+      TextColor="White"
+      BackgroundColor="Red"
+      Padding="20"
+    />
+  </Shell.FlyoutFooter>
+
+  <!-- Default item template: the item titles are MAUI's own flyout labels -->
+  <FlyoutItem Title="First page">
+    <ShellContent ContentTemplate="{DataTemplate local:MainPage}" Route="First" />
+  </FlyoutItem>
+  <FlyoutItem Title="Second page">
+    <ShellContent ContentTemplate="{DataTemplate local:MainPage}" Route="Second" />
+  </FlyoutItem>
+</Shell>

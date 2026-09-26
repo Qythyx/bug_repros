@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+  x:Class="FlyoutDynamicTypeRepro.MainPage"
+  xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+>
+  <!-- Page text: rescales on a live Dynamic Type change (the #34307 fix) -->
+  <Label
+    Text="Page label"
+    FontSize="18"
+    TextColor="White"
+    BackgroundColor="Blue"
+    Padding="20"
+    VerticalOptions="Start"
+  />
+</ContentPage>
