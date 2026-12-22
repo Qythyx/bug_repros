@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DuoThemeRepro.MainPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light=Gold, Dark=DarkBlue}">
+    <!-- The page is gold in light mode and dark blue in dark mode. On the iPhone Duo's inner screen it keeps
+         the color it had at launch when the system appearance changes. -->
+    <Label x:Name="Status"
+           VerticalOptions="Center"
+           HorizontalOptions="Center"
+           FontSize="24"
+           TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+</ContentPage>
