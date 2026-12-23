@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MaxWidthMargin.MainPage"
+             BackgroundColor="White">
+    <VerticalStackLayout Spacing="8" Margin="0,40,0,0">
+        <Label Text="Limit and margin on the same view:" TextColor="Black" />
+        <Border x:Name="Same" MaximumWidthRequest="300" Margin="30,0" BackgroundColor="LightPink" StrokeThickness="0">
+            <Label x:Name="SameText" FontSize="16" TextColor="Black"
+                   Text="One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen END" />
+        </Border>
+        <Label x:Name="SameSizes" TextColor="Black" />
+        <Label Text="Limit on a grid around the view with the margin:" TextColor="Black" Margin="0,40,0,0" />
+        <Grid MaximumWidthRequest="300">
+            <Border x:Name="Around" Margin="30,0" BackgroundColor="LightGreen" StrokeThickness="0">
+                <Label x:Name="AroundText" FontSize="16" TextColor="Black"
+                       Text="One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen END" />
+            </Border>
+        </Grid>
+        <Label x:Name="AroundSizes" TextColor="Black" />
+    </VerticalStackLayout>
+</ContentPage>
